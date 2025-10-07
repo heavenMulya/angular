@@ -1,0 +1,93 @@
+#sidebarComponent
+{
+    width: 260px;
+    background-color: #181824;
+    min-height: 100vh;
+    font-size: 14px;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+.nav-link.active {
+  background-color: #38ce3c;
+  font-family: Roboto, Arial, sans-serif;
+}
+.brand
+{
+    font-size: 14px;
+    font-family: roboto,arial;
+    font-style: Sans‑serif;
+}
+
+
+/* .brand { */
+  /* font-family: 'Great Vibes', cursive; */
+  /* font-family: 'Cinzel', serif;
+
+  font-size: 2rem;
+  color: #ffffff;
+  animation: fadeSlideIn 2s ease-out forwards;
+  opacity: 0;
+} */
+
+/* Animation Keyframes */
+/* @keyframes fadeSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+} */
+
+/* .brand:hover {
+  animation: pulseGlow 1.5s infinite;
+}
+
+@keyframes pulseGlow {
+  0% {
+    text-shadow: 0 0 5px #38ce3c;
+  }
+  50% {
+    text-shadow: 0 0 20px #38ce3c;
+  }
+  100% {
+    text-shadow: 0 0 5px #38ce3c;
+  }
+} */
+
+
+.erp-brand {
+  font-family: 'Copperplate Gothic', 'Copperplate', serif;
+  font-size: 1.3rem;
+  padding: 10px 20px;
+  border-radius: 0 15px 15px 0;
+  background-color: #1c1c1c;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  animation: fadeSlideIn 1.5s ease-out forwards;
+  opacity: 0;
+  margin-bottom: 12px;
+}
+
+.logo-img {
+  height: 40px;
+  width: auto;
+}
+
+.brand-text {
+  color: #38ce3c;
+  letter-spacing: 1px;
+}
+
+/* Animation */
+@keyframes fadeSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

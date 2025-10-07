@@ -1,0 +1,133 @@
+<!-- Filter Controls -->
+<div class="mb-4 d-flex align-items-center justify-content-between">
+  <h5 class="fw-bold">Summary Report</h5>
+  <select class="form-select w-auto" [(ngModel)]="selectedFilter" (change)="loadReport()">
+    <option value="daily">Daily</option>
+    <option value="weekly">Weekly</option>
+    <option value="monthly">Monthly</option>
+  </select>
+</div>
+
+<!-- Summary Cards -->
+<div class="row">
+  <div class="col-md-3 shadow p-3 mb-4 bg-white rounded">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h6>Total Shoes</h6>
+        <h4>{{ report.total_shoes }}</h4>
+      </div>
+      <i class="material-icons text-primary fs-2">inventory</i>
+    </div>
+  </div>
+
+  <div class="col-md-3 shadow p-3 mb-4 bg-white rounded">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h6>Total Expenses</h6>
+        <h4>{{ report.total_expenses | currency:'TZS' }}</h4>
+      </div>
+      <i class="material-icons text-danger fs-2">money_off</i>
+    </div>
+  </div>
+
+  <div class="col-md-3 shadow p-3 mb-4 bg-white rounded">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h6>Total Sales</h6>
+        <h4>{{ report.total_sales | currency:'TZS' }}</h4>
+      </div>
+      <i class="material-icons text-success fs-2">attach_money</i>
+    </div>
+  </div>
+
+  <div class="col-md-3 shadow p-3 mb-4 bg-white rounded">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h6>Profit</h6>
+        <h4>{{ report.profit | currency:'TZS' }}</h4>
+      </div>
+      <i class="material-icons text-warning fs-2">trending_up</i>
+    </div>
+  </div>
+</div>
+
+<!-- Date Range Info -->
+<div class="text-muted text-end">
+  Showing data from <strong>{{ report.from }}</strong> to <strong>{{ report.to }}</strong>
+</div>
+
+<!-- Search and Pagination Controls -->
+<div class="row mt-5">
+  <div class="col-md-6">
+    <input type="text" class="form-control" placeholder="Search batch or size..." [(ngModel)]="searchTerm" (input)="filterReports()" />
+  </div>
+</div>
+
+<!-- Batchwise Report Table -->
+<h5 class="mt-4 fw-bold">Batchwise Report</h5>
+<table class="table table-bordered table-striped">
+  <thead>
+    <tr>
+      <th>Batch Name</th>
+      <th>Start Qty</th>
+      <th>Sold Qty</th>
+      <th>Remaining Qty</th>
+      <th>Sales Revenue</th>
+      <th>Expenses</th>
+      <th>Profit</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of paginatedBatchwise">
+      <td>{{ item.batch_name }}</td>
+      <td>{{ item.start_quantity }}</td>
+      <td>{{ item.quantity_sold }}</td>
+      <td>{{ item.remaining_quantity }}</td>
+      <td>{{ item.sales_revenue | currency:'TZS' }}</td>
+      <td>{{ item.expenses | currency:'TZS' }}</td>
+      <td>{{ item.profit | currency:'TZS' }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Sizewise Report Table -->
+<h5 class="mt-4 fw-bold">Sizewise Report</h5>
+<table class="table table-bordered table-striped">
+  <thead>
+    <tr>
+      <th>Batch Name</th>
+      <th>Size</th>
+      <th>Start Qty</th>
+      <th>Sold Qty</th>
+      <th>Remaining Qty</th>
+      <th>Sales Revenue</th>
+      <th>Profit</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of paginatedSizewise">
+      <td>{{ item.batch_name }}</td>
+      <td>{{ item.size }}</td>
+      <td>{{ item.start_quantity }}</td>
+      <td>{{ item.quantity_sold }}</td>
+      <td>{{ item.remaining_quantity }}</td>
+      <td>{{ item.sales_revenue | currency:'TZS' }}</td>
+      <td>{{ item.profit | currency:'TZS' }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Pagination Controls -->
+<nav class="mt-3">
+  <ul class="pagination justify-content-center">
+    <li class="page-item" [class.disabled]="currentPage === 1">
+      <button class="page-link" (click)="changePage(currentPage - 1)">Previous</button>
+    </li>
+    <li class="page-item" *ngFor="let page of totalPagesArray" [class.active]="page === currentPage">
+      <button class="page-link" (click)="changePage(page)">{{ page }}</button>
+    </li>
+    <li class="page-item" [class.disabled]="currentPage === totalPages">
+      <button class="page-link" (click)="changePage(currentPage + 1)">Next</button>
+    </li>
+  </ul>
+</nav>

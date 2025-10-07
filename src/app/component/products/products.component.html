@@ -1,0 +1,150 @@
+
+<div *ngIf="message" class="alert alert-{{ message.type }} alert-dismissible fade show" role="alert">
+  {{ message.text }}
+  <button type="button" class="btn-close" aria-label="Close" (click)="message = null"></button>
+</div>
+
+<div class="d-flex justify-content-between mb-3">
+  <span class="fw-bold">PRODUCTS DETAILS</span>
+  <form class="d-flex" role="search">
+    <div class="input-group">
+      <input
+        type="text"
+        class="form-control form-control-md"
+        placeholder="Search..."
+      />
+      <span class="input-group-text"><i class="material-icons">search</i></span>
+    </div>
+  </form>
+  <!-- <button class="btn btn-md btn-success me-1">Add Product</button> -->
+  <button
+    class="btn btn-md btn-success me-1"
+    data-bs-toggle="modal"
+    data-bs-target="#addProductModal">
+    Add Product
+  </button>
+</div>
+
+<table class="table table-bordered table-hover table-striped table-custom">
+  <thead class="table-header">
+    <tr>
+      <th>#</th>
+      <th>Name</th>
+      <th>Purchase Price</th>
+      <th>Retail Price</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of data; let i = index">
+      <td>{{ i + 1 }}</td>
+      <td>{{ item.name }}</td>
+      <td>{{ item.purchase_price }}</td>
+      <td>{{ item.retail_price ?? "0" }}</td>
+      <td>
+        <button class="btn btn-sm btn-success me-1">Edit</button>
+        
+        <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#deleteProductModal" (click)="prepareDelete(item)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+<!-- Add Product Modal -->
+<div
+  class="modal fade"
+  id="addProductModal"
+  tabindex="-1"
+  aria-labelledby="addProductModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form #productForm="ngForm" (ngSubmit)="onSave(productForm.value)">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="addProductModalLabel">
+            Add New Product
+          </h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="productName" class="form-label">Name</label>
+            <input
+              type="text"
+              id="productName"
+              name="name"
+              [(ngModel)]="product.name"
+              class="form-control"
+              placeholder="Product Name"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label for="purchasePrice" class="form-label">Purchase Price</label>
+            <input
+              type="number"
+              id="purchasePrice"
+              name="purchase_price"
+              [(ngModel)]="product.purchase_price"
+              class="form-control"
+              placeholder="10000"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label for="retailPrice" class="form-label">Retail Price</label>
+            <input
+              type="number"
+              id="retailPrice"
+              name="retail_price"
+              [(ngModel)]="product.retail_price"
+              class="form-control"
+              placeholder="12000"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            Cancel
+          </button>
+          <button type="submit" class="btn btn-success">Save Product</button>
+          
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteProductModal" tabindex="-1" aria-labelledby="deleteProductModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title" id="deleteProductModalLabel">Confirm Delete</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        Are you sure you want to delete <strong>{{ selectedProduct?.name }}</strong>?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-danger" (click)="confirmDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
