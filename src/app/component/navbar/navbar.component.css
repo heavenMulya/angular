@@ -1,0 +1,33 @@
+#navbar{
+    left:250px;
+    overflow-x: hidden;
+    max-width: 100vw;
+   /* box-shadow:  1px 1px ; */
+   font-family: 'Copperplate Gothic', 'Copperplate', serif;
+}
+
+.username
+{
+    font-size: 12px;
+    font-family: roboto,arial;
+    font-style: Sans‑serif;
+}
+
+.welcome
+{
+    font-weight: 900px;
+    font-family: roboto,arial;
+    font-style: Sans‑serif;
+    font-size: 19px;
+}
+
+.dashboardCustomize{
+    background-color:#263772 ;
+    color: white;
+    font-size: 14px;
+}
+
+.dropdown
+{
+  font-size: 12px;
+}

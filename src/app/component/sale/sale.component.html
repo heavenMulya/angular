@@ -1,0 +1,100 @@
+<!-- Alert Message -->
+<div *ngIf="message" class="alert alert-{{ message.type }} alert-dismissible fade show" role="alert">
+  {{ message.text }}
+  <button type="button" class="btn-close" aria-label="Close" (click)="message = null"></button>
+</div>
+
+<!-- Header -->
+<div class="d-flex justify-content-between mb-3">
+  <span class="fw-bold">SALES</span>
+  <button class="btn btn-md btn-primary" data-bs-toggle="modal" data-bs-target="#addSaleModal">
+    Add Sale
+  </button>
+</div>
+
+<!-- Sales Table -->
+<table class="table table-bordered table-hover table-striped">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Batch</th>
+      <th>Size</th>
+      <th>Quantity</th>
+      <th>Price</th>
+      <th>Customer</th>
+      <th>Sold At</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let sale of sales; let i = index">
+      <td>{{ i + 1 }}</td>
+      <td>{{ sale.batch?.batch_code || sale.batch_id }}</td>
+      <td>{{ sale.size }}</td>
+      <td>{{ sale.quantity }}</td>
+      <td>{{ sale.sales_price }}</td>
+      <td>{{ sale.customer?.name || sale.customer_id }}</td>
+      <td>{{ sale.sold_at || '-' }}</td>
+      <td>
+        <button class="btn btn-sm btn-success" (click)="markAsPaid(sale.id)">Mark As Paid</button>
+        <button class="btn btn-sm btn-danger" (click)="deleteSale(sale.id)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Add Sale Modal -->
+<div class="modal fade" id="addSaleModal" tabindex="-1" aria-labelledby="addSaleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form #saleForm="ngForm" (ngSubmit)="saveSale(saleForm.value)">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title" id="addSaleModalLabel">Add Sale</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Select Batch</label>
+            <select name="batch_id" [(ngModel)]="newSale.batch_id" class="form-select" required (change)="onBatchSelect(newSale.batch_id)">
+              <option [ngValue]="null">-- Choose Batch --</option>
+              <option *ngFor="let batch of batches" [value]="batch.id">{{ batch.batch_code }}</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Size</label>
+            <select name="size" [(ngModel)]="newSale.size" class="form-select" required>
+              <option *ngFor="let size of sizes" [value]="size">{{ size }}</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Quantity</label>
+            <input type="number" name="quantity" [(ngModel)]="newSale.quantity" class="form-control" required />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Sales Price</label>
+            <input type="number" name="sales_price" [(ngModel)]="newSale.sales_price" class="form-control" required />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Customer</label>
+            <select name="customer_id" [(ngModel)]="newSale.customer_id" class="form-select" required>
+              <option [ngValue]="null">-- Choose Customer --</option>
+              <option *ngFor="let customer of customers" [value]="customer.id">{{ customer.name }}</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Sold At</label>
+            <input type="date" name="sold_at" [(ngModel)]="newSale.sold_at" class="form-control" />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Sale</button>
+        </div>
+     

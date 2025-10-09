@@ -1,0 +1,252 @@
+<!-- Filter Controls -->
+<div class="mb-4 d-flex align-items-center justify-content-between">
+  <h5 class="fw-bold">Summary Report</h5>
+  <select class="form-select w-auto" [(ngModel)]="selectedFilter" (change)="loadReport()">
+    <option value="daily">Daily</option>
+    <option value="weekly">Weekly</option>
+    <option value="monthly">Monthly</option>
+  </select>
+</div>
+
+<!-- Summary Cards -->
+<div class="row">
+
+  <!-- Total Shoes -->
+  <div class="col-md-3 shadow p-3 mb-4 bg-white rounded">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h6>Total Shoes</h6>
+        <h4>{{ report.total_shoes }}</h4>
+      </div>
+      <i class="material-icons text-primary fs-2">inventory</i>
+    </div>
+  </div>
+
+  <!-- Sold Quantity -->
+  <div class="col-md-3 shadow p-3 mb-4 bg-white rounded">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h6>Sold Quantity</h6>
+        <h4>{{ report.sold_quantity }}</h4>
+      </div>
+      <i class="material-icons text-success fs-2">shopping_cart</i>
+    </div>
+  </div>
+
+    <!-- Sold but Not Paid Quantity -->
+  <div class="col-md-3 shadow p-3 mb-4 bg-white rounded">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h6>Sold But not Paid Quantity</h6>
+        <h4>{{ report.notPaid }}</h4>
+      </div>
+      <i class="material-icons text-success fs-2">shopping_cart</i>
+    </div>
+  </div>
+
+  <!-- Remaining Quantity -->
+  <div class="col-md-3 shadow p-3 mb-4 bg-white rounded">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h6>Remaining Quantity</h6>
+        <h4>{{ report.remaining_quantity }}</h4>
+      </div>
+      <i class="material-icons text-warning fs-2">inventory_2</i>
+    </div>
+  </div>
+
+  <!-- Total Capital -->
+  <div class="col-md-3 shadow p-3 mb-4 bg-white rounded">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h6>Total Capital</h6>
+        <h4>{{ report.total_capital | currency:'TZS' }}</h4>
+      </div>
+      <i class="material-icons text-info fs-2">account_balance</i>
+    </div>
+  </div>
+
+  <!-- Batchwise Expense -->
+  <div class="col-md-3 shadow p-3 mb-4 bg-white rounded">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h6>Batchwise Expense</h6>
+        <h4>{{ report.batchwise_expense | currency:'TZS' }}</h4>
+      </div>
+      <i class="material-icons text-secondary fs-2">local_shipping</i>
+    </div>
+  </div>
+
+  <!-- Asset Expense -->
+  <div class="col-md-3 shadow p-3 mb-4 bg-white rounded">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h6>Asset Expense</h6>
+        <h4>{{ report.asset_expense | currency:'TZS' }}</h4>
+      </div>
+      <i class="material-icons text-dark fs-2">business</i>
+    </div>
+  </div>
+
+  <!-- Total Expenses -->
+  <div class="col-md-3 shadow p-3 mb-4 bg-white rounded">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h6>Total Expenses</h6>
+        <h4>{{ report.total_expenses | currency:'TZS' }}</h4>
+      </div>
+      <i class="material-icons text-danger fs-2">money_off</i>
+    </div>
+  </div>
+
+  <!-- COGS -->
+  <div class="col-md-3 shadow p-3 mb-4 bg-white rounded">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h6>COGS</h6>
+        <h4>{{ report.cogs | currency:'TZS' }}</h4>
+      </div>
+      <i class="material-icons text-secondary fs-2">calculate</i>
+    </div>
+  </div>
+
+  <!-- Total Sales -->
+  <div class="col-md-3 shadow p-3 mb-4 bg-white rounded">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h6>Total Sales</h6>
+        <h4>{{ report.total_sales | currency:'TZS' }}</h4>
+      </div>
+      <i class="material-icons text-success fs-2">attach_money</i>
+    </div>
+  </div>
+
+  <!-- Profit -->
+  <div class="col-md-3 shadow p-3 mb-4 bg-white rounded">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h6>{{ report.profit < 0 ? 'Loss' : 'Profit' }}</h6>
+        <h4>{{ report.profit | currency:'TZS' }}</h4>
+      </div>
+       <i class="material-icons fs-2" [ngClass]="report.profit < 0 ? 'text-danger' : 'text-warning'">
+  {{ report.profit < 0 ? 'trending_down' : 'trending_up' }}
+</i>
+    </div>
+  </div>
+
+  <!-- Reinvestment -->
+  <div class="col-md-3 shadow p-3 mb-4 bg-white rounded">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h6>Reinvestment</h6>
+        <h4>{{ report.reinvestment | currency:'TZS' }}</h4>
+      </div>
+      <i class="material-icons text-primary fs-2">autorenew</i>
+    </div>
+  </div>
+
+  <!-- Personal Use -->
+  <div class="col-md-3 shadow p-3 mb-4 bg-white rounded">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h6>Personal Use</h6>
+        <h4>{{ report.personal_use | currency:'TZS' }}</h4>
+      </div>
+      <i class="material-icons text-danger fs-2">person</i>
+    </div>
+  </div>
+
+  <!-- Savings -->
+  <div class="col-md-3 shadow p-3 mb-4 bg-white rounded">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h6>Savings</h6>
+        <h4>{{ report.savings | currency:'TZS' }}</h4>
+      </div>
+      <i class="material-icons text-success fs-2">savings</i>
+    </div>
+  </div>
+
+</div>
+
+<!-- Date Range Display -->
+<div class="text-end text-muted mb-3">
+  <small>Showing data from {{ report.from }} to {{ report.to }} ({{ report.filter | titlecase }})</small>
+</div>
+
+
+<!-- Search and Pagination Controls -->
+<div class="row mt-5">
+  <div class="col-md-6">
+    <input type="text" class="form-control" placeholder="Search batch or size..." [(ngModel)]="searchTerm" (input)="filterReports()" />
+  </div>
+</div>
+
+<!-- Batchwise Report Table -->
+<h5 class="mt-4 fw-bold">Batchwise Report</h5>
+<table class="table table-bordered table-striped">
+  <thead>
+    <tr>
+      <th>Batch Name</th>
+      <th>Start Qty</th>
+      <th>Sold Qty</th>
+      <th>Remaining Qty</th>
+      <th>Sales Revenue</th>
+      <th>Expenses</th>
+      <th>Profit</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of paginatedBatchwise">
+      <td>{{ item.batch_name }}</td>
+      <td>{{ item.start_quantity }}</td>
+      <td>{{ item.quantity_sold }}</td>
+      <td>{{ item.remaining_quantity }}</td>
+      <td>{{ item.sales_revenue | currency:'TZS' }}</td>
+      <td>{{ item.expenses | currency:'TZS' }}</td>
+      <td>{{ item.profit | currency:'TZS' }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Sizewise Report Table -->
+<h5 class="mt-4 fw-bold">Sizewise Report</h5>
+<table class="table table-bordered table-striped">
+  <thead>
+    <tr>
+      <th>Batch Name</th>
+      <th>Size</th>
+      <th>Start Qty</th>
+      <th>Sold Qty</th>
+      <th>Remaining Qty</th>
+      <th>Sales Revenue</th>
+      <th>Profit</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of paginatedSizewise">
+      <td>{{ item.batch_name }}</td>
+      <td>{{ item.size }}</td>
+      <td>{{ item.start_quantity }}</td>
+      <td>{{ item.quantity_sold }}</td>
+      <td>{{ item.remaining_quantity }}</td>
+      <td>{{ item.sales_revenue | currency:'TZS' }}</td>
+      <td>{{ item.profit | currency:'TZS' }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Pagination Controls -->
+<nav class="mt-3">
+  <ul class="pagination justify-content-center">
+    <li class="page-item" [class.disabled]="currentPage === 1">
+      <button class="page-link" (click)="changePage(currentPage - 1)">Previous</button>
+    </li>
+    <li class="page-item" *ngFor="let page of totalPagesArray" [class.active]="page === currentPage">
+      <button class="page-link" (click)="changePage(page)">{{ page }}</button>
+    </li>
+    <li class="page-item" [class.disabled]="currentPage === totalPages">
+      <button class="page-link" (click)="changePage(currentPage + 1)">Next</button>
+    </li>
+  </ul>
+</nav>
